@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Activity Recognition & Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-running"></i> Human Activity Recognition</h1>
+            <p>Real-time activity detection using AI & Computer Vision</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Video Section -->
+            <div class="video-section">
+                <div class="video-container">
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="canvas" style="display: none;"></canvas>
+                </div>
+                <div class="controls">
+                    <button id="startBtn" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Start Detection
+                    </button>
+                    <button id="stopBtn" class="btn btn-danger" disabled>
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                </div>
+            </div>
+
+            <!-- Detection Results -->
+            <div class="results-section">
+                <h3><i class="fas fa-chart-line"></i> Live Detection Results</h3>
+                <div class="detection-result" id="detectionResult">
+                    <div class="activity-card waiting">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <h4>Ready to detect...</h4>
+                        <p>Click Start to begin activity recognition</p>
+                    </div>
+                </div>
+
+                <!-- Confidence Score -->
+                <div class="confidence-score">
+                    <div class="score-circle">
+                        <span id="confidenceScore">0%</span>
+                        <small>Confidence</small>
+                    </div>
+                </div>
+
+                <!-- Activity History -->
+                <div class="history-section">
+                    <h4><i class="fas fa-history"></i> Recent Activities</h4>
+                    <div id="activityHistory"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+            <div class="stat-item">
+                <span id="framesProcessed">0</span>
+                <small>Frames Processed</small>
+            </div>
+            <div class="stat-item">
+                <span id="activitiesDetected">0</span>
+                <small>Activities Detected</small>
+            </div>
+            <div class="stat-item">
+                <span id="detectionSpeed">0</span>
+                <small>FPS</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- TensorFlow.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@latest"></script>
+    <script src="script.js"></script>
+</body>
+</html>
