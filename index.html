@@ -21,7 +21,8 @@
             <div class="video-section">
                 <div class="video-container">
                     <video id="video" autoplay muted playsinline></video>
-                    <canvas id="canvas" style="display: none;"></canvas>
+                    <canvas id="canvas" class="hidden-canvas"></canvas>
+                    <canvas id="overlay" class="overlay"></canvas>
                 </div>
                 <div class="controls">
                     <button id="startBtn" class="btn btn-primary">
@@ -31,6 +32,45 @@
                         <i class="fas fa-stop"></i> Stop
                     </button>
                 </div>
+
+                <!-- AI Settings -->
+                <div class="settings">
+                    <div class="settings-header">
+                        <h3><i class="fas fa-sliders"></i> AI Settings</h3>
+                        <div class="status-pill" id="modelStatus">
+                            <i class="fas fa-circle-notch fa-spin"></i>
+                            <span>Idle</span>
+                        </div>
+                    </div>
+
+                    <div class="toggle-grid">
+                        <label class="toggle">
+                            <input type="checkbox" id="enableMotion" checked>
+                            <span>Motion Detection</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="enablePerson" checked>
+                            <span>Human (Person) Detection</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="enableFace" checked>
+                            <span>Face Detection</span>
+                        </label>
+                        <label class="toggle">
+                            <input type="checkbox" id="showBoxes" checked>
+                            <span>Draw Boxes</span>
+                        </label>
+                    </div>
+
+                    <div class="range-row">
+                        <div class="range-label">
+                            <span><i class="fas fa-wave-square"></i> Motion Threshold</span>
+                            <strong id="motionThresholdValue">12</strong>
+                        </div>
+                        <input id="motionThreshold" type="range" min="1" max="40" value="12">
+                        <small class="hint">Higher = less sensitive</small>
+                    </div>
+                </div>
             </div>
 
             <!-- Detection Results -->
@@ -38,9 +78,9 @@
                 <h3><i class="fas fa-chart-line"></i> Live Detection Results</h3>
                 <div class="detection-result" id="detectionResult">
                     <div class="activity-card waiting">
-                        <i class="fas fa-spinner fa-spin"></i>
-                        <h4>Ready to detect...</h4>
-                        <p>Click Start to begin activity recognition</p>
+                        <i class="fas fa-bolt"></i>
+                        <h4>Ready</h4>
+                        <p>Click Start to begin motion + human detection</p>
                     </div>
                 </div>
 
@@ -49,6 +89,25 @@
                     <div class="score-circle">
                         <span id="confidenceScore">0%</span>
                         <small>Confidence</small>
+                    </div>
+                </div>
+
+                <!-- AI Signals -->
+                <div class="signal-grid">
+                    <div class="signal-card">
+                        <div class="signal-title"><i class="fas fa-wave-square"></i> Motion</div>
+                        <div class="signal-value"><span id="motionLevel">0</span><small>%</small></div>
+                        <div class="signal-sub" id="motionStatus">No motion</div>
+                    </div>
+                    <div class="signal-card">
+                        <div class="signal-title"><i class="fas fa-person"></i> Persons</div>
+                        <div class="signal-value"><span id="personCount">0</span></div>
+                        <div class="signal-sub">Detected in frame</div>
+                    </div>
+                    <div class="signal-card">
+                        <div class="signal-title"><i class="fas fa-face-smile"></i> Faces</div>
+                        <div class="signal-value"><span id="faceCount">0</span></div>
+                        <div class="signal-sub">Detected in frame</div>
                     </div>
                 </div>
 
@@ -80,6 +139,8 @@
     <!-- TensorFlow.js CDN -->
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@latest"></script>
     <script src="script.js"></script>
 </body>
 </html>
