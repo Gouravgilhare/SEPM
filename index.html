@@ -1,146 +1,186 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Human Activity Recognition & Detection</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Human Activity Detection</title>
+
     <link rel="stylesheet" href="style.css">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <h1><i class="fas fa-running"></i> Human Activity Recognition</h1>
-            <p>Real-time activity detection using AI & Computer Vision</p>
-        </header>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-running"></i>
+            Activity Detection
+        </div>
+
+        <div class="nav-links">
+            <a href="#" data-target="dashboard">Dashboard</a>
+            <a href="#" data-target="reports">Reports</a>
+            <a href="#" data-target="history">History</a>
+            <a href="#" data-target="settings">Settings</a>
+        </div>
+    </nav>
+
+    <!-- Main Layout -->
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="profile-card">
+                <img src="https://i.pravatar.cc/100" alt="">
+                <h3>Admin User</h3>
+                <p>AI Monitoring System</p>
+            </div>
+
+            <ul class="menu">
+                <li data-target="dashboard"><i class="fas fa-home"></i> Dashboard</li>
+                <li data-target="camera"><i class="fas fa-video"></i> Live Camera</li>
+                <li data-target="history"><i class="fas fa-history"></i> Activity Logs</li>
+                <li data-target="reports"><i class="fas fa-chart-line"></i> Analytics</li>
+                <li data-target="settings"><i class="fas fa-cog"></i> Settings</li>
+            </ul>
+
+        </aside>
 
         <!-- Main Content -->
-        <div class="main-content">
-            <!-- Video Section -->
-            <div class="video-section">
+        <main class="main-content">
+
+            <!-- Register Form -->
+            <div id="registerSection" class="card form-card">
+                <h2>User Registration</h2>
+
+                <form id="registerForm">
+                    <input id="regName" type="text" placeholder="Enter Name" required>
+                    <input id="regEmail" type="email" placeholder="Enter Email" required>
+                    <input id="regPassword" type="password" placeholder="Enter Password" required>
+
+                    <button type="submit">
+                        Register
+                    </button>
+                </form>
+
+                <div class="form-hint">
+                    Tip: Register a user, then start the camera and enroll a face.
+                </div>
+            </div>
+
+            <!-- Camera Section -->
+            <div id="cameraSection" class="card">
+
+                <div class="card-header">
+                    <h2>Live Activity Detection</h2>
+
+                    <div class="controls">
+                        <select id="userSelect" class="control-select" title="Select user for face enrollment">
+                            <option value="">Select user…</option>
+                        </select>
+
+                        <button id="enrollBtn" class="secondary-btn" disabled>
+                            <i class="fas fa-id-badge"></i>
+                            Enroll Face
+                        </button>
+
+                        <button id="clearFacesBtn" class="secondary-btn" title="Remove all enrolled faces">
+                            <i class="fas fa-trash"></i>
+                            Clear Faces
+                        </button>
+
+                        <button id="startBtn" class="start-btn">
+                            <i class="fas fa-play"></i>
+                            Start
+                        </button>
+
+                        <button id="stopBtn" class="stop-btn" disabled>
+                            <i class="fas fa-stop"></i>
+                            Stop
+                        </button>
+                    </div>
+                </div>
+
                 <div class="video-container">
                     <video id="video" autoplay muted playsinline></video>
-                    <canvas id="canvas" class="hidden-canvas"></canvas>
-                    <canvas id="overlay" class="overlay"></canvas>
-                </div>
-                <div class="controls">
-                    <button id="startBtn" class="btn btn-primary">
-                        <i class="fas fa-play"></i> Start Detection
-                    </button>
-                    <button id="stopBtn" class="btn btn-danger" disabled>
-                        <i class="fas fa-stop"></i> Stop
-                    </button>
+                    <canvas id="canvas"></canvas>
                 </div>
 
-                <!-- AI Settings -->
-                <div class="settings">
-                    <div class="settings-header">
-                        <h3><i class="fas fa-sliders"></i> AI Settings</h3>
-                        <div class="status-pill" id="modelStatus">
-                            <i class="fas fa-circle-notch fa-spin"></i>
-                            <span>Idle</span>
-                        </div>
-                    </div>
-
-                    <div class="toggle-grid">
-                        <label class="toggle">
-                            <input type="checkbox" id="enableMotion" checked>
-                            <span>Motion Detection</span>
-                        </label>
-                        <label class="toggle">
-                            <input type="checkbox" id="enablePerson" checked>
-                            <span>Human (Person) Detection</span>
-                        </label>
-                        <label class="toggle">
-                            <input type="checkbox" id="enableFace" checked>
-                            <span>Face Detection</span>
-                        </label>
-                        <label class="toggle">
-                            <input type="checkbox" id="showBoxes" checked>
-                            <span>Draw Boxes</span>
-                        </label>
-                    </div>
-
-                    <div class="range-row">
-                        <div class="range-label">
-                            <span><i class="fas fa-wave-square"></i> Motion Threshold</span>
-                            <strong id="motionThresholdValue">12</strong>
-                        </div>
-                        <input id="motionThreshold" type="range" min="1" max="40" value="12">
-                        <small class="hint">Higher = less sensitive</small>
-                    </div>
+                <!-- Result -->
+                <div id="resultBox" class="result-box">
+                    Waiting for detection...
                 </div>
+
             </div>
 
-            <!-- Detection Results -->
-            <div class="results-section">
-                <h3><i class="fas fa-chart-line"></i> Live Detection Results</h3>
-                <div class="detection-result" id="detectionResult">
-                    <div class="activity-card waiting">
-                        <i class="fas fa-bolt"></i>
-                        <h4>Ready</h4>
-                        <p>Click Start to begin motion + human detection</p>
-                    </div>
+            <!-- Stats -->
+            <div id="statsSection" class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Frames</h3>
+                    <span id="framesProcessed">0</span>
                 </div>
 
-                <!-- Confidence Score -->
-                <div class="confidence-score">
-                    <div class="score-circle">
-                        <span id="confidenceScore">0%</span>
-                        <small>Confidence</small>
-                    </div>
+                <div class="stat-card">
+                    <h3>Activities</h3>
+                    <span id="activitiesDetected">0</span>
                 </div>
 
-                <!-- AI Signals -->
-                <div class="signal-grid">
-                    <div class="signal-card">
-                        <div class="signal-title"><i class="fas fa-wave-square"></i> Motion</div>
-                        <div class="signal-value"><span id="motionLevel">0</span><small>%</small></div>
-                        <div class="signal-sub" id="motionStatus">No motion</div>
-                    </div>
-                    <div class="signal-card">
-                        <div class="signal-title"><i class="fas fa-person"></i> Persons</div>
-                        <div class="signal-value"><span id="personCount">0</span></div>
-                        <div class="signal-sub">Detected in frame</div>
-                    </div>
-                    <div class="signal-card">
-                        <div class="signal-title"><i class="fas fa-face-smile"></i> Faces</div>
-                        <div class="signal-value"><span id="faceCount">0</span></div>
-                        <div class="signal-sub">Detected in frame</div>
-                    </div>
+                <div class="stat-card">
+                    <h3>Confidence</h3>
+                    <span id="confidenceScore">0%</span>
                 </div>
 
-                <!-- Activity History -->
-                <div class="history-section">
-                    <h4><i class="fas fa-history"></i> Recent Activities</h4>
-                    <div id="activityHistory"></div>
-                </div>
             </div>
-        </div>
 
-        <!-- Stats -->
-        <div class="stats">
-            <div class="stat-item">
-                <span id="framesProcessed">0</span>
-                <small>Frames Processed</small>
+            <!-- History Logs -->
+            <div id="historySection" class="card">
+
+                <div class="card-header">
+                    <h2>Activity History Logs</h2>
+                </div>
+
+                <div id="activityHistory" class="history-box">
+                </div>
+
             </div>
-            <div class="stat-item">
-                <span id="activitiesDetected">0</span>
-                <small>Activities Detected</small>
+
+            <!-- Reports Placeholder -->
+            <div id="reportsSection" class="card">
+                <div class="card-header">
+                    <h2>Reports</h2>
+                </div>
+                <p class="muted">Coming soon: summary charts and downloadable reports.</p>
             </div>
-            <div class="stat-item">
-                <span id="detectionSpeed">0</span>
-                <small>FPS</small>
+
+            <!-- Settings Placeholder -->
+            <div id="settingsSection" class="card">
+                <div class="card-header">
+                    <h2>Settings</h2>
+                </div>
+                <p class="muted">Use registration + face enrollment controls above.</p>
             </div>
-        </div>
+
+        </main>
+
     </div>
 
-    <!-- TensorFlow.js CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@latest"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@latest"></script>
+    <!-- Footer -->
+    <footer class="footer">
+        © 2026 Human Activity Detection System | AI Powered Dashboard
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection"></script>
+    <script src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js"></script>
 </body>
+
 </html>

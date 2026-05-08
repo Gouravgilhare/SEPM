@@ -1,0 +1,25 @@
+# Node
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.vite/
+
+# Env
+**/.env
+**/.env.*
+
+# Logs
+**/*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Local stray folder from earlier installs (safe to delete)
+frontend/frontend/
